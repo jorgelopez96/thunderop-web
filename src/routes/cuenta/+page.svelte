@@ -23,7 +23,7 @@
 		errorDescarga = '';
 		descargando = true;
 		try {
-			window.location.href = await pedirDescarga(undefined, beta);
+			window.location.href = await pedirDescarga(undefined, beta ? 'beta' : '');
 		} catch (e) {
 			errorDescarga = e instanceof ClientResponseError ? mensajeError(e, t.errores) : t.cuenta.falloDescarga;
 		}

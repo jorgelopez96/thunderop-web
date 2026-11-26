@@ -9,16 +9,18 @@
 	let codigo = $state('');
 	let error = $state('');
 	let revisando = $state(false);
-	export function open() { error = ''; dialog?.showModal(); }
+	// Windows (instalador) o Android (APK): mismo código de invitación, otro archivo.
+	let plataforma = $state<'windows' | 'android'>('windows');
+	export function open(p: 'windows' | 'android' = 'windows') { plataforma = p; error = ''; dialog?.showModal(); }
 	function close() { dialog?.close(); }
 	// El código lo revisa el servidor de Thunderop; solo si es correcto devuelve el link del instalador.
 	// Desde la 0.7.6 la beta pasó a estable: un solo botón (el servidor sigue aceptando `version: beta`).
 	async function descargar(e: SubmitEvent) {
 		e.preventDefault();
-		const beta = (e.submitter as HTMLButtonElement | null)?.value === 'beta';
+		const version = plataforma === 'android' ? 'android' : (e.submitter as HTMLButtonElement | null)?.value === 'beta' ? 'beta' : '';
 		error = ''; revisando = true;
 		try {
-			window.location.href = await pedirDescarga(codigo, beta);
+			window.location.href = await pedirDescarga(codigo, version);
 			close();
 		} catch (e) {
 			const status = e instanceof ClientResponseError ? e.status : 0;
@@ -30,20 +32,27 @@
 
 <dialog bind:this={dialog} class="download-dialog" aria-labelledby="download-title">
 	<button type="button" class="dialog-close" aria-label={t.download.dismiss} onclick={close}><Icon name="close" /></button>
-	<span class="dialog-hero-icon"><Icon name="windows" size={35} /></span>
+	<span class="dialog-hero-icon"><Icon name={plataforma} size={35} /></span>
 	<span class="eyebrow"><span class="status-dot"></span>{t.download.status}</span>
-	<h2 id="download-title">{t.download.title}</h2>
-	<p>{t.download.body}</p>
+	<h2 id="download-title">{plataforma === 'android' ? t.download.androidTitle : t.download.title}</h2>
+	<p>{plataforma === 'android' ? t.download.androidBody : t.download.body}</p>
 	<form class="download-code" onsubmit={descargar}>
 		<label for="download-code">{t.download.code}</label>
 		<input id="download-code" type="password" autocomplete="off" required maxlength="100" bind:value={codigo} aria-invalid={!!error} aria-describedby="download-error" />
 		<p id="download-error" class="download-error" role="alert">{error}</p>
-		<button type="submit" value="estable" class="button button-primary" disabled={revisando}>{revisando ? t.download.checking : t.download.stable}<Icon name="down" size={18} /></button>
-		<details class="guia-beta">
-			<summary>{t.download.betaTitle}</summary>
-			<p>{t.download.betaNote}</p>
-			<ol><li>{t.download.betaStep1}</li><li>{t.download.betaStep2}</li></ol>
-		</details>
+		<button type="submit" value="estable" class="button button-primary" disabled={revisando}>{revisando ? t.download.checking : plataforma === 'android' ? t.download.androidStable : t.download.stable}<Icon name="down" size={18} /></button>
+		{#if plataforma === 'android'}
+			<details class="guia-beta" open>
+				<summary>{t.download.androidHelpTitle}</summary>
+				<ol><li>{t.download.androidStep1}</li><li>{t.download.androidStep2}</li><li>{t.download.androidStep3}</li></ol>
+			</details>
+		{:else}
+			<details class="guia-beta">
+				<summary>{t.download.betaTitle}</summary>
+				<p>{t.download.betaNote}</p>
+				<ol><li>{t.download.betaStep1}</li><li>{t.download.betaStep2}</li></ol>
+			</details>
+		{/if}
 	</form>
 </dialog>
 
@@ -58,4 +67,5 @@
 	.guia-beta summary { cursor: pointer; font-weight: 650; color: #e6dcff; }
 	.guia-beta p { margin: 10px 0 6px; }
 	.guia-beta ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+	.guia-beta[open] summary + ol { margin-top: 10px; }
 </style>

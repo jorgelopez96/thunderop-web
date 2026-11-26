@@ -120,6 +120,21 @@ test('Con el código correcto, PocketBase da el link y el navegador baja el inst
 	expect(pedidos.find((p) => p.ruta === 'POST /api/descarga/validar')!.cuerpo).toEqual({ codigo: 'BUEN-CODIGO' });
 });
 
+test('Android: la sección propia pide el código y baja el APK', async ({ page }) => {
+	await idioma(page, 'es');
+	const APK = PB_PRUEBA + '/descargas/thunderop.apk';
+	const pedidos = await pocketbase(page, { 'POST /api/descarga/validar': [200, { url: APK }] });
+	await page.goto('/');
+	await page.locator('#android').getByRole('button', { name: 'Descargar para Android' }).click();
+	await expect(page.getByRole('heading', { name: 'Thunderop para Android.' })).toBeVisible();
+	await expect(page.getByText('Cómo instalarla')).toBeVisible();
+	await page.getByLabel('Código de invitación').fill('BUEN-CODIGO');
+	const bajada = page.waitForRequest(APK);
+	await page.getByRole('button', { name: /Descargar APK/ }).click();
+	await bajada;
+	expect(pedidos.find((p) => p.ruta === 'POST /api/descarga/validar')!.cuerpo).toEqual({ version: 'android', codigo: 'BUEN-CODIGO' });
+});
+
 test('La Beta pide el instalador de prueba con el mismo código', async ({ page }) => {
 	await idioma(page, 'es');
 	const pedidos = await pocketbase(page, { 'POST /api/descarga/validar': [200, { url: INSTALADOR }] });

@@ -183,8 +183,8 @@ h1 { margin: 24px 0 0; font-size: clamp(2.8rem, 4.8vw, 4.6rem); font-weight: 700
 
 /* Shared visual language for the remaining landing-page sections. */
 .section-kicker{display:inline-flex;align-items:center;max-width:100%;padding:7px 11px;border:1px solid #8650dc66;border-radius:100px;background:#5927951a;color:#c19bff;font-size:10px;font-weight:750;letter-spacing:.14em;line-height:1.6;text-transform:uppercase;box-shadow:0 0 16px #7334da14}
-.windows-section h2,.communities-section h2,.help-section h2{font-size:clamp(30px,3.2vw,46px);line-height:1.12;font-weight:650;letter-spacing:-.045em;margin:18px 0 0}
+.windows-section h2,.android-section h2,.communities-section h2,.help-section h2{font-size:clamp(30px,3.2vw,46px);line-height:1.12;font-weight:650;letter-spacing:-.045em;margin:18px 0 0}
 .section-description{color:#adaac6;font-size:15px;line-height:1.85;max-width:55ch;margin:20px 0 24px}
 .text-link{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#c0a6ee;font-size:12px;font-weight:600}
 input{color-scheme:dark}
-@media(max-width:560px){.windows-section h2,.communities-section h2,.help-section h2{font-size:clamp(28px,7.5vw,36px)}.section-kicker{font-size:9px;letter-spacing:.12em}.section-description{font-size:15px;line-height:1.8}.text-link{font-size:13px}}
+@media(max-width:560px){.windows-section h2,.android-section h2,.communities-section h2,.help-section h2{font-size:clamp(28px,7.5vw,36px)}.section-kicker{font-size:9px;letter-spacing:.12em}.section-description{font-size:15px;line-height:1.8}.text-link{font-size:13px}}

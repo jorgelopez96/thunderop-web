@@ -38,6 +38,19 @@ const en = {
       }
     }
   },
+  "android": {
+    "eyebrow": "Also on Android",
+    "title": "Thunderop on your phone.",
+    "description": "Voice, camera and chat with your people from your phone. Same account, same groups.",
+    "button": "Download for Android",
+    "status": "Android app (APK) · Invitation only",
+    "note": "Screen sharing and keyboard shortcuts stay on the PC.",
+    "points": {
+      "voice": "Join the call from wherever you are",
+      "camera": "Front or back camera, with blurred background",
+      "chat": "Chats, mentions and notifications"
+    }
+  },
   "communities": {
     "eyebrow": "Find your people",
     "title": "A place for",
@@ -175,6 +188,19 @@ const es: Strings<typeof en> = {
         "title": "Para tu tiempo libre",
         "body": "De la próxima ronda a la próxima idea."
       }
+    }
+  },
+  "android": {
+    "eyebrow": "También en Android",
+    "title": "Thunderop en tu celular.",
+    "description": "Voz, cámara y chat con tu gente desde el celular. La misma cuenta y los mismos grupos.",
+    "button": "Descargar para Android",
+    "status": "App para Android (APK) · Solo con invitación",
+    "note": "Compartir pantalla y los atajos de teclado quedan para la PC.",
+    "points": {
+      "voice": "Sumate a la llamada estés donde estés",
+      "camera": "Cámara frontal o trasera, con fondo difuminado",
+      "chat": "Chats, menciones y notificaciones"
     }
   },
   "communities": {

@@ -62,10 +62,17 @@ const en = {
 		body: 'For now Thunderop is shared by invitation. Enter the code you were given to download the installer; after that it keeps itself up to date.',
 		status: 'Invitation only', close: 'Download installer', dismiss: 'Close download information',
 		code: 'Invitation code', checking: 'Checking…', wrong: 'That code is not right. Ask whoever invited you.', failed: 'Could not check the code. Try again.', tooMany: 'Too many attempts, wait a minute.',
-		stable: 'Download 0.14.0',
+		stable: 'Download 0.14.1',
 		betaTitle: 'If Windows warns you', betaNote: 'Thunderop is not digitally signed yet, so Windows may warn you:',
 		betaStep1: 'If “Windows protected your PC” shows up, click “More info” and then “Run anyway”.',
-		betaStep2: 'If Windows Defender deletes it, open Windows Security → Virus & threat protection → Protection history, pick Thunderop and click “Restore”.'
+		betaStep2: 'If Windows Defender deletes it, open Windows Security → Virus & threat protection → Protection history, pick Thunderop and click “Restore”.',
+		androidTitle: 'Thunderop for Android.',
+		androidBody: 'For now Thunderop is shared by invitation. Enter the code you were given to download the app for your phone (APK).',
+		androidStable: 'Download APK 0.14.1',
+		androidHelpTitle: 'How to install it',
+		androidStep1: 'Open the downloaded file (thunderop.apk) from your notifications or the Downloads folder.',
+		androidStep2: 'If Android asks, allow installing apps from your browser (“Install unknown apps”).',
+		androidStep3: 'Open Thunderop and allow the microphone and the camera. New versions are installed the same way, on top of the old one.'
 	},
 	footer: 'Good chats. Brighter connections.'
 };
@@ -135,10 +142,17 @@ const es: Messages = {
 		body: 'Por ahora Thunderop se comparte por invitación. Ingresá el código que te pasaron para bajar el instalador; después se actualiza solo.',
 		status: 'Solo con invitación', close: 'Descargar instalador', dismiss: 'Cerrar información de descarga',
 		code: 'Código de invitación', checking: 'Revisando…', wrong: 'Ese código no es correcto. Pedíselo a quien te invitó.', failed: 'No se pudo revisar el código. Probá de nuevo.', tooMany: 'Demasiados intentos, esperá un minuto.',
-		stable: 'Descargar 0.14.0',
+		stable: 'Descargar 0.14.1',
 		betaTitle: 'Si Windows te avisa', betaNote: 'Thunderop todavía no tiene firma digital, así que Windows puede avisarte:',
 		betaStep1: 'Si aparece «Windows protegió su PC», tocá «Más información» y después «Ejecutar de todas formas».',
-		betaStep2: 'Si Windows Defender la borra, abrí Seguridad de Windows → Protección contra virus y amenazas → Historial de protección, elegí Thunderop y tocá «Restaurar».'
+		betaStep2: 'Si Windows Defender la borra, abrí Seguridad de Windows → Protección contra virus y amenazas → Historial de protección, elegí Thunderop y tocá «Restaurar».',
+		androidTitle: 'Thunderop para Android.',
+		androidBody: 'Por ahora Thunderop se comparte por invitación. Ingresá el código que te pasaron para bajar la app del celular (APK).',
+		androidStable: 'Descargar APK 0.14.1',
+		androidHelpTitle: 'Cómo instalarla',
+		androidStep1: 'Abrí el archivo que se bajó (thunderop.apk) desde las notificaciones o la carpeta Descargas.',
+		androidStep2: 'Si Android te lo pide, permití instalar apps desde tu navegador («Instalar apps desconocidas»).',
+		androidStep3: 'Abrí Thunderop y dale permiso al micrófono y a la cámara. Las versiones nuevas se instalan igual, encima de la anterior.'
 	},
 	footer: 'Buenas charlas. Mejores conexiones.'
 };

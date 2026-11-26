@@ -1,5 +1,5 @@
 <script lang="ts">
-	export type IconName = 'bolt' | 'windows' | 'arrow' | 'down' | 'check' | 'globe' | 'chevron' | 'menu' | 'close' | 'mic' | 'video' | 'monitor' | 'headphones' | 'users' | 'game' | 'volume' | 'hash' | 'plus' | 'minus' | 'square' | 'phone' | 'chip' | 'search' | 'book' | 'mail';
+	export type IconName = 'bolt' | 'windows' | 'android' | 'arrow' | 'down' | 'check' | 'globe' | 'chevron' | 'menu' | 'close' | 'mic' | 'video' | 'monitor' | 'headphones' | 'users' | 'game' | 'volume' | 'hash' | 'plus' | 'minus' | 'square' | 'phone' | 'chip' | 'search' | 'book' | 'mail';
 	let { name, size = 20 }: { name: IconName; size?: number } = $props();
 </script>
 
@@ -8,6 +8,10 @@
 		<path d="M13.5 2 4 13h7l-1 9 10-13h-7l.5-7Z" fill="currentColor" stroke-width="0" />
 	{:else if name === 'windows'}
 		<path d="m2 4 8-1v8H2V4Zm10-1 10-1v9H12V3ZM2 13h8v8l-8-1v-7Zm10 0h10v9l-10-1v-8Z" fill="currentColor" stroke-width="0" />
+	{:else if name === 'android'}
+		<path d="M3 18a9 9 0 0 1 18 0Z" fill="currentColor" stroke-width="0" />
+		<path d="M7.5 10.3 5.4 6.7M16.5 10.3l2.1-3.6" stroke-width="1.6" />
+		<circle cx="8.6" cy="14.4" r="1.05" fill="#0d0e22" stroke-width="0" /><circle cx="15.4" cy="14.4" r="1.05" fill="#0d0e22" stroke-width="0" />
 	{:else if name === 'arrow'}
 		<path d="M4 12h15m-6-6 6 6-6 6" />
 	{:else if name === 'down'}
