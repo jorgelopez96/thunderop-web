@@ -56,8 +56,8 @@ export async function aceptarTerminos(version: number) { await post('terminos', 
 
 /** Link del instalador, si el servidor acepta el código o (sin código) la sesión de una cuenta completa. Se pide desde el navegador:
  *  así el límite por IP del servidor es de cada visitante, y el link no está en el HTML ni en el código de la página. */
-/** `version`: '' el instalador estable de Windows, 'beta' el de prueba, 'android' el APK. */
-export async function pedirDescarga(codigo?: string, version: '' | 'beta' | 'android' = ''): Promise<string> {
+/** `version`: '' el instalador estable de Windows, 'beta' el de prueba, 'android' el APK, 'linux' el AppImage, 'linux-deb' el .deb. */
+export async function pedirDescarga(codigo?: string, version: '' | 'beta' | 'android' | 'linux' | 'linux-deb' = ''): Promise<string> {
 	const body: Record<string, string> = version ? { version } : {};
 	if (codigo !== undefined) body.codigo = codigo.trim().slice(0, 100);
 	const { url } = await pb.send('/api/descarga/validar', { method: 'POST', body });

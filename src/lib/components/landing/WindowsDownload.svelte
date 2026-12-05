@@ -4,7 +4,7 @@
  import Icon from '#lib/components/ui/Icon.svelte';
  const i18n = getI18n();
  const t = $derived(pageMessages[i18n.locale].windows);
- let { onDownload }: { onDownload: () => void } = $props();
+ let { onDownload, onLinux }: { onDownload: () => void; onLinux: () => void } = $props();
  const tiles = [{ key: 'desktop', icon: 'windows' }, { key: 'voice', icon: 'headphones' }, { key: 'play', icon: 'game' }] as const;
 </script>
 <section class="windows-section" id="download" aria-labelledby="windows-title">
@@ -12,7 +12,10 @@
   <div class="windows-copy">
    <h2 id="windows-title">{t.title}<br /><span class="gradient-text">{t.accent}</span></h2>
    <p class="section-description">{t.description}</p>
-   <button class="button button-primary" disabled={!i18n.ready} onclick={onDownload}><Icon name="windows" />{i18n.text.hero.download}<Icon name="down" size={18}/></button>
+   <div class="botones">
+    <button class="button button-primary" disabled={!i18n.ready} onclick={onDownload}><Icon name="windows" />{i18n.text.hero.download}<Icon name="down" size={18}/></button>
+    <button class="button button-secondary" disabled={!i18n.ready} onclick={onLinux}><Icon name="monitor" />{t.linux}<Icon name="down" size={18}/></button>
+   </div>
    <p class="release-status"><span></span>{t.status}</p>
    <a class="text-link" href="#faq">{t.faq}<Icon name="arrow" size={16}/></a>
   </div>
@@ -31,7 +34,7 @@
  .windows-section::after{content:'';position:absolute;z-index:-1;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#a254ff,#419cff,transparent)}
  .windows-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:20px 50px}
  .windows-copy{min-width:0}.windows-copy h2{max-width:20ch}
- .windows-copy .button{margin-top:8px}.release-status{display:flex;align-items:center;gap:8px;font-size:11px;color:#aaa7c3;margin:17px 0}
+ .botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.release-status{display:flex;align-items:center;gap:8px;font-size:11px;color:#aaa7c3;margin:17px 0}
  .release-status span{width:5px;height:5px;background:#a286e7;border-radius:50%}
  .windows-visual{position:relative;min-width:0;grid-column:2;grid-row:1/3;align-self:center;display:grid;place-items:center}
  img{position:relative;width:100%;max-width:440px;height:auto;filter:drop-shadow(0 18px 30px #4b21ab55)}

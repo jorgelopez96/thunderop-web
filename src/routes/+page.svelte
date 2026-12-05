@@ -23,6 +23,7 @@
  const infoBody=$derived(selected?t.communities.cards[selected].body+' '+t.communities.dialogBody:t.help.contactDescription);
  function openDownload(){downloadDialog?.open()}
  function openAndroid(){downloadDialog?.open('android')}
+ function openLinux(){downloadDialog?.open('linux')}
  async function openCommunity(key:CommunityKey){selected=key;await tick();infoDialog?.open()}
  async function openContact(){selected=null;await tick();infoDialog?.open()}
 </script>
@@ -31,7 +32,7 @@
 <main id="main" tabindex="-1">
  <Hero onDownload={openDownload}/>
  <Features/>
- <WindowsDownload onDownload={openDownload}/>
+ <WindowsDownload onDownload={openDownload} onLinux={openLinux}/>
  <AndroidDownload onDownload={openAndroid}/>
  <Communities onExplore={openCommunity}/>
  <HelpSupport onContact={openContact}/>

@@ -22,6 +22,7 @@ const en = {
     "description": "Your next game, your favorite people and a conversation that keeps going. Thunderop brings it all together on your desktop.",
     "status": "Windows app · Coming soon",
     "faq": "Questions before you jump in?",
+    "linux": "Download for Linux",
     "mascot": "Thunderop’s lightning mascot holding a laptop",
     "tiles": {
       "desktop": {
@@ -174,6 +175,7 @@ const es: Strings<typeof en> = {
     "description": "Tu próxima partida, tu gente favorita y una charla que sigue. Thunderop reúne todo en tu escritorio.",
     "status": "App para Windows · Próximamente",
     "faq": "¿Una duda antes de empezar?",
+    "linux": "Descargar para Linux",
     "mascot": "La mascota rayo de Thunderop sosteniendo una laptop",
     "tiles": {
       "desktop": {
