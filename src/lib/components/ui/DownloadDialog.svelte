@@ -42,12 +42,27 @@
 		<input id="download-code" type="password" autocomplete="off" required maxlength="100" bind:value={codigo} aria-invalid={!!error} aria-describedby="download-error" />
 		<p id="download-error" class="download-error" role="alert">{error}</p>
 		{#if plataforma === 'linux'}
-			<button type="submit" value="linux" class="button button-primary" disabled={revisando}>{revisando ? t.download.checking : t.download.linuxAppImage}<Icon name="down" size={18} /></button>
-			<button type="submit" value="linux-deb" class="button button-secondary" disabled={revisando}>{t.download.linuxDeb}<Icon name="down" size={18} /></button>
+			<!-- El .deb primero: es el que sirve en Ubuntu y derivados, y el que baja con Enter. -->
+			<button type="submit" value="linux-deb" class="button button-primary" disabled={revisando}>{revisando ? t.download.checking : t.download.linuxDeb}<Icon name="down" size={18} /></button>
+			<button type="submit" value="linux" class="button button-secondary" disabled={revisando}>{t.download.linuxAppImage}<Icon name="down" size={18} /></button>
 			<details class="guia-beta" open>
-				<summary>{t.download.linuxHelpTitle}</summary>
-				<ol><li>{t.download.linuxStep1}</li><li>{t.download.linuxStep2}</li><li>{t.download.linuxStep3}</li></ol>
+				<summary>{t.download.linuxDebTitle}</summary>
+				<ol>
+					<li>{t.download.linuxDeb1}</li>
+					<li>{t.download.linuxDeb2}</li>
+					<li>{t.download.linuxDeb3}<code>{t.download.linuxDebCmd}</code></li>
+					<li>{t.download.linuxDeb4}</li>
+				</ol>
 			</details>
+			<details class="guia-beta">
+				<summary>{t.download.linuxAppTitle}</summary>
+				<ol>
+					<li>{t.download.linuxApp1}</li>
+					<li>{t.download.linuxApp2}<code>{t.download.linuxAppCmd}</code></li>
+					<li>{t.download.linuxApp3}<code>{t.download.linuxFuseCmd}</code>{t.download.linuxFuseNote}</li>
+				</ol>
+			</details>
+			<p class="nota-linux">{t.download.linuxUpdates}</p>
 		{:else}
 			<button type="submit" value="estable" class="button button-primary" disabled={revisando}>{revisando ? t.download.checking : plataforma === 'android' ? t.download.androidStable : t.download.stable}<Icon name="down" size={18} /></button>
 		{/if}
@@ -78,4 +93,6 @@
 	.guia-beta p { margin: 10px 0 6px; }
 	.guia-beta ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 	.guia-beta[open] summary + ol { margin-top: 10px; }
+	.guia-beta code { display: block; width: fit-content; max-width: 100%; margin: 6px 0; padding: 4px 8px; border-radius: 6px; background: #05061599; color: #e6dcff; font-size: 12px; overflow-wrap: anywhere; user-select: all; }
+	.download-code .nota-linux { margin: 4px 0 0; font-size: 13px; line-height: 1.6; }
 </style>
